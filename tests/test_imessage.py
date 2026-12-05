@@ -93,14 +93,14 @@ class AppleAdapterTests(unittest.TestCase):
                 payload=Path(argv[2]);self.assertEqual((payload/'body.txt').read_text(),'中文\n🙂')
                 for p in payload.iterdir():self.assertEqual(p.stat().st_mode&0o777,0o600)
                 return types.SimpleNamespace(returncode=0,stdout='submitted\n',stderr='')
-            with patch('imessage.ROOT',root),patch('imessage.subprocess.run',side_effect=run):
+            with patch('imessage.ROOT',root),patch('imessage.RESOURCE_ROOT',root),patch('imessage.subprocess.run',side_effect=run):
                 imessage.send(CFG['recipient'],CFG['account_id'],'中文\n🙂')
             self.assertEqual(list((root/'state').iterdir()),[])
 
     def test_permission_and_timeout_errors_do_not_leak_address_or_body(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);(root/'state').mkdir()
-            with patch('imessage.ROOT',root),patch('imessage.subprocess.run',return_value=
+            with patch('imessage.ROOT',root),patch('imessage.RESOURCE_ROOT',root),patch('imessage.subprocess.run',return_value=
                   types.SimpleNamespace(returncode=1,stdout='',stderr='private data (-1743)')):
                 with self.assertRaises(PushError) as err:imessage.send(CFG['recipient'],CFG['account_id'],'private')
                 self.assertTrue(err.exception.permanent)

@@ -9,7 +9,7 @@ import uuid
 
 from notify import send,PushError
 
-ROOT=Path(__file__).resolve().parent
+from app_paths import DATA_ROOT as ROOT, RESOURCE_ROOT
 REQUEST=ROOT/'state/system-probe-request.json'
 RESULT=ROOT/'state/system-probe-result.json'
 

@@ -9,7 +9,7 @@ import tempfile
 from feishu import PushError
 from notify import body_first_segments
 
-ROOT=Path(__file__).resolve().parent
+from app_paths import DATA_ROOT as ROOT, RESOURCE_ROOT
 
 
 def valid_recipient(value):
@@ -57,7 +57,7 @@ def send(recipient,account_id,text):
             fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
             with os.fdopen(fd,'w',encoding='utf-8') as out:out.write(value)
         try:
-            result=subprocess.run(['/usr/bin/osascript',str(ROOT/'send_imessage.applescript'),folder],
+            result=subprocess.run(['/usr/bin/osascript',str(RESOURCE_ROOT/'send_imessage.applescript'),folder],
                                   capture_output=True,text=True,timeout=18)
         except subprocess.TimeoutExpired:
             # Apple may already have accepted the event. Avoid an automatic duplicate.

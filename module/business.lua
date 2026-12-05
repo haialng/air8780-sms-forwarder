@@ -19,7 +19,13 @@ end
 
 local function frame(raw)
     local obj = json.decode(raw)
-    if type(obj) ~= "table" or obj.v ~= 1 or obj.device_id ~= device.id then return end
+    if type(obj) ~= "table" or obj.v ~= 1 then return end
+    -- Identity discovery never enables SMS transmission or acknowledges stored data.
+    if obj.type == "discover" and type(obj.nonce) == "string" and #obj.nonce == 32 then
+        M.send({type="device_info", nonce=obj.nonce, project_version=VERSION, mode=M.mode})
+        return
+    end
+    if obj.device_id ~= device.id then return end
     if obj.type == "hello" and type(obj.nonce) == "string" and #obj.nonce == 32 then
         M.ready = true
         M.send({type="hello_ack", nonce=obj.nonce, boot_count=M.boot_count,

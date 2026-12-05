@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sqlite3
 import subprocess
+from app_paths import RESOURCE_ROOT
 
 
 class ReceiptUnavailable(Exception):
@@ -30,7 +31,7 @@ def handles(recipient):
 
 def decode_bodies(values):
     try:
-        result=subprocess.run([str(Path(__file__).parent/'tools/decode-message-body')],
+        result=subprocess.run([str(RESOURCE_ROOT/'tools/decode-message-body')],
             input=json.dumps([base64.b64encode(v).decode() for v in values]),
             capture_output=True,text=True,timeout=5)
         decoded=json.loads(result.stdout) if result.returncode==0 else None

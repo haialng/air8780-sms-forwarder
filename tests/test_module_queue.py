@@ -90,5 +90,26 @@ class ModuleQueueTests(unittest.TestCase):
           usb_state(32,false);assert(not b.ready)
         ''')
 
+    def test_discovery_never_enters_ready_mode_or_releases_queued_sms(self):
+        l=self.runtime()
+        l.execute(b'''
+          VERSION='1.2.0'
+          sys={taskInit=function(fn) tx_task=fn end, subscribe=function() end,
+               wait=function() coroutine.yield() end}
+          uart={VUART_0=32,setup=function() return 0 end,
+                on=function(id,event,fn) rx=fn end,
+                read=function() local r=incoming;incoming=nil;return r end,
+                write=function(id,data) sent=(sent or '')..data;return #data end}
+          log.info=function() end
+          b=require('business');b.init(1,'sms')
+          incoming=json.encode({v=1,type='discover',nonce=string.rep('a',32)})..'\\n'
+          rx();assert(not b.ready)
+          assert(coroutine.resume(coroutine.create(tx_task)))
+          local result=json.decode(sent)
+          assert(result.type=='device_info' and result.nonce==string.rep('a',32))
+          assert(result.device_id==require('device').id and result.project_version=='1.2.0')
+          assert(not b.ready)
+        ''')
+
 
 if __name__=='__main__':unittest.main()

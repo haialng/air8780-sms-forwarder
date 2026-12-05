@@ -24,7 +24,7 @@ import imessage
 import imessage_delivery
 import system_probe
 
-ROOT = Path(__file__).resolve().parent
+from app_paths import DATA_ROOT as ROOT, RESOURCE_ROOT
 CONFIG = ROOT / 'config.local.json'
 STOP = threading.Event()
 LOG = logging.getLogger('sms')
@@ -84,15 +84,16 @@ def imessage_worker(config):
     store=Store(ROOT/'state/messages.sqlite3')
     store.recover_imessage_submissions()
     monitor=imessage_delivery.Monitor(store)
+    check_receipts=config.get('imessage',{}).get('verify_receipts',True)
     next_audit=0
     try:
         while not STOP.is_set():
             try:
                 if time.monotonic()>=next_audit:
-                    monitor.audit();next_audit=time.monotonic()+15
+                    (monitor.audit() if check_receipts else None);next_audit=time.monotonic()+15
                 row=store.next_imessage_delivery()
                 if row:
-                    if monitor.preflight(row):continue
+                    if check_receipts and monitor.preflight(row):continue
                     if not store.claim_imessage(row):continue
                     try:imessage.send(row[5],row[6],row[3])
                     except PushError as exc:
@@ -181,6 +182,8 @@ def main(role='combined'):
                                     LOG.error('no_ack reason=%s', type(exc).__name__)
                             elif frame.get('type') in ('status', 'alert'):
                                 # Never interpolate an arbitrary device frame into a log.
+                                if frame.get('type') == 'status':
+                                    system_probe.atomic_json(ROOT/'state/module-status.json', {k:frame.get(k) for k in ('queue_depth','boot_count','uptime_s','network_status','sim_state','alert_count','clock_synced')} | {'seen_at':time.time()})
                                 LOG.info('module_status queue=%s boot=%s uptime_s=%s network=%s sim=%s alerts=%s',
                                          frame.get('queue_depth'), frame.get('boot_count'),
                                          frame.get('uptime_s'), frame.get('network_status'),

@@ -2,7 +2,7 @@
 
 把 Air8780H1 / Air780EHM 收到的短信通过 USB 交给 Mac，再转发到飞书或企业微信群。iPhone 用户还可选用原生 iMessage，由独立 Apple 账号发送给自己的日常账号。
 
-**当前状态：开发版源码，尚未提供面向普通用户的一键安装包。** 核心转发流程已在一台 Apple Silicon Mac 和电信 SIM 上运行验证；这不代表所有 Mac、SIM、板卡版本都已兼容。安装包的目标与验收范围见 [产品化方案](docs/product-plan.md)。
+**当前状态：提供 macOS Apple Silicon 图形测试版安装包（未公证 prerelease）。** 普通用户从 [Releases](https://github.com/haialng/air8780-sms-forwarder/releases) 下载 DMG，按 [图形安装说明](docs/install-macos.md) 操作，无需安装 Python 或敲命令。核心转发流程已在原有开发部署中运行验证；新安装包仍需全新硬件与实际收信验收，不代表所有 Mac、SIM、板卡版本都已兼容。
 
 ## 当前能力
 
@@ -14,7 +14,7 @@
 
 ## 使用条件与边界
 
-本版本面向 macOS 开发者。已验证的硬件为 Air8780H1、板载 Air780EHM；其它型号、Intel Mac 和其它运营商需要另行测试。
+图形测试版面向 macOS 13+ 的 Apple Silicon Mac；以下开发者章节用于源码运行。已验证的硬件为 Air8780H1、板载 Air780EHM；其它型号、Intel Mac 和其它运营商需要另行测试。
 
 模块需预先写入匹配的 LuatOS 固件和本项目 Lua 程序，普通 AT 固件不能直接使用。仓库不包含官方固件二进制，来源及校验值见 [sources.json](docs/sources.json)。刷写前核对具体板卡与官方步骤；首次进入下载模式可能需要手动按 USB-BOOT。不要把整个项目根目录作为模块脚本目录。
 
@@ -55,4 +55,17 @@ Webhook、签名密钥、账号配置、短信数据库和日志只保存在本�
 
 ## 发布与许可
 
-本项目自有代码采用 [MIT](LICENSE)。第三方来源与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。GitHub 源码 ZIP 不等于可直接安装的应用；安装包将在完成签名、公证和干净系统验收后单独通过 Releases 发布。
+本项目自有代码采用 [MIT](LICENSE)。第三方来源与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。GitHub 源码 ZIP 不等于可直接安装的应用。Releases 中的 DMG/应用 ZIP 才是内置运行时的图形测试版；它没有 Developer ID 发行签名或 Apple 公证，正式签名版仍需另行完成签名、公证及全新硬件验收。
+
+
+## 从源码构建安装包
+
+构建需要 Apple Silicon Mac 和 Xcode Command Line Tools；仅构建者需要这些依赖，应用使用者不需要。
+
+```sh
+.venv/bin/python -m pip install -r requirements-build.txt
+.venv/bin/python packaging/build_macos.py
+.venv/bin/python packaging/smoke_bundle.py dist/Air8780短信转发器.app
+```
+
+构建脚本从固定官方来源获取 luatos-cli 并校验，生成 ad-hoc 签名的 `.app`、DMG、ZIP 和 SHA256SUMS。不会复制开发机配置、短信或固件，不执行设备烧录或安装后台服务。桌面版本使用独立数据目录和用户登录启动任务；源代码中保留的旧系统服务工具不是图形测试版的安装路径。

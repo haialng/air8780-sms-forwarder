@@ -9,3 +9,5 @@ Project-owned code is licensed under the MIT License in LICENSE. The following c
 - Apple frameworks and tools are supplied by macOS/Xcode and are not included.
 
 Any future binary installer must also ship the applicable notices for its bundled runtime and dependencies.
+
+Desktop beta distribution additionally bundles CPython and its applicable license text, PyInstaller's bootloader (GPL with its distribution exception, included in the app's Licenses folder), pyserial/certifi with their notices, and the verified MIT luatos-cli executable. The Python distribution includes OpenSSL 3.x (Apache-2.0, `vendor/OpenSSL-LICENSE`); applicable runtime notices are copied into `Contents/Resources/Licenses`. Official LuatOS firmware is downloaded and SHA-256 checked on the user's own machine, not redistributed in the app.

@@ -1,5 +1,5 @@
 PROJECT = "telecom_sms_usb"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 sys = require("sys")
 local watchdog = require("exair153x_wdt")
 assert(watchdog.init({wdt_pin=24, auto_feed_period_s=150}), "watchdog init failed")
