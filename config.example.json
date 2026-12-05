@@ -1,0 +1,16 @@
+{
+  "device_id": "replace-with-module-device-id",
+  "device_name": "短信转发器",
+  "usb_serial": "000000000001",
+  "usb_location": null,
+  "webhook": "",
+  "signing_secret": "",
+  "push_enabled": false,
+  "provider": "wecom",
+  "imessage": {
+    "enabled": false,
+    "recipient": "",
+    "account_id": ""
+  },
+  "http_direct": true
+}

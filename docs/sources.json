@@ -1,0 +1,35 @@
+{
+  "tools/luatos-cli": {
+    "version": "1.11.0",
+    "url": "https://github.com/wendal/luatos-cli/releases/download/v1.11.0/luatos-cli-aarch64-apple-darwin.tar.gz",
+    "license": "MIT; vendor/cli-LICENSE",
+    "bytes": 7908720,
+    "sha256": "1cbd93f2da0149e677a436879c2a8161b46260c4d3227067390fbbfd4a7a04c3"
+  },
+  "vendor/cli.tar.gz": {
+    "version": "1.11.0",
+    "url": "https://github.com/wendal/luatos-cli/releases/download/v1.11.0/luatos-cli-aarch64-apple-darwin.tar.gz",
+    "bytes": 5531333,
+    "sha256": "115891d78052a2dccd2b574c12635b19dc4a794d66f6b4ed029e264c5af32026"
+  },
+  "firmware/LuatOS-SoC_V2056_Air780EHM_102.soc": {
+    "version": "V2056; feature 102; Lua 5.3 64-bit; script 512 KiB; fs 640 KiB",
+    "url": "https://cdn18.luatos.com/files/Air780EHM/LuatOS_Air780EHM/LuatOS-SoC_V2056_Air780EHM/LuatOS-SoC_V2056_Air780EHM_102.soc",
+    "license": "Official binary distribution; no separate redistribution grant established",
+    "bytes": 12739046,
+    "sha256": "f78d277205e1eb6f2a0e86c8d8ddf46d184676be1c1d9cabb56149be2f955e2e"
+  },
+  "vendor/exair153x_wdt.lua": {
+    "version": "202609201735; commit 908247a62c9224c098afb54051ba6b7df4064ff0",
+    "url": "https://raw.githubusercontent.com/openLuat/LuatOS/908247a62c9224c098afb54051ba6b7df4064ff0/script/libs/exair153x_wdt.lua",
+    "license": "MIT; vendor/LuatOS-LICENSE",
+    "bytes": 13798,
+    "sha256": "a2a5dbb57a153c67df0245b96611a0c38bbde90fc884ddb6bbab422f6b5f9920"
+  },
+  "firmware/LuatOS-SoC_V2046_Air780EHM_113.soc": {
+    "version": "V2046; feature 113; official recovery base, not a factory application backup",
+    "url": "https://cdn18.luatos.com/files/Air780EHM/LuatOS_Air780EHM/LuatOS-SoC_V2046_Air780EHM/LuatOS-SoC_V2046_Air780EHM_113.soc",
+    "bytes": 12219145,
+    "sha256": "61450d271b83611ff4b0c1c6a930b4c2e7ee77cde0ef95ad88ef431a9cb40b1a"
+  }
+}
